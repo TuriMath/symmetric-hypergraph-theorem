@@ -1,0 +1,14 @@
+{
+  "slug": "SymmetricHypergraph",
+  "issue": "TuriMath/symmetric-hypergraph-theorem#1",
+  "tier": 3,
+  "source": "Graham, Rothschild, Spencer, Ramsey Theory, 2nd ed. (Wikipedia: Symmetric hypergraph theorem)",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 1},
+  "mathlib_lemmas": ["MulAction.exists_smul_eq", "Finset.card_nbij'", "Finset.sum_comm", "Finset.sum_lt_sum_of_nonempty", "Nat.sSup_mem", "Real.log_mul", "Real.log_pow", "Real.log_neg_iff", "Nat.lt_floor_add_one", "Nat.floor_le"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Deterministic greedy cover: averaging over the transitive automorphism group gives an image of a largest independent set covering a 1-alpha/m fraction of the uncovered vertices; k = floor(ln m / -ln q)+1 images cover everything; colour by a covering image. No probability needed. Case alpha=m (no edges) handled separately."
+}

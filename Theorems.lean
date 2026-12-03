@@ -2,3 +2,4 @@
 import Theorems.SymmetricHypergraph.A
 import Theorems.SymmetricHypergraph.B
 import Theorems.SymmetricHypergraph.Equiv
+import Theorems.SymmetricHypergraph.Proof
