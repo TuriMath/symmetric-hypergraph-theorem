@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+3b158cee604f3b5c801ff07f6ffe15294dbaaa5955c8f40e800afcb70409910a  Theorems/SymmetricHypergraph/A.lean
+72353123ced163a635d2bbefc9ee378079f0a99ee450415973fc2a3f2909d808  Theorems/SymmetricHypergraph/B.lean
+484f4fcb4d0d0156a716eac2e4be961d782b5e77f5a97296190b4c816d28c597  Theorems/SymmetricHypergraph/Equiv.lean
