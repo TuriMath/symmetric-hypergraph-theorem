@@ -1,27 +1,26 @@
-# <Theorem name>
+# Symmetric hypergraph theorem
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+Let `H = (S, E)` be a hypergraph with finite vertex set `S` of size `m` and edges `E`, a set of subsets of `S`. Suppose its automorphism group (permutations of `S` mapping edges onto edges) acts transitively on `S`, and that the independence number `α(H)` (largest size of an edge-free subset) is positive. Then the chromatic number `χ(H)` (least number of colours with no monochromatic edge) is a finite number and `χ(H) ≤ 1 + ln m / (−ln(1 − α(H)/m))`. The statement excludes the degenerate case `α(H) = 0`; when `α(H) = m` (no edges) the Lean logarithm is `0` and the bound reads `χ ≤ 1`.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Symmetric hypergraph theorem"; R. Graham, B. Rothschild, J. Spencer, *Ramsey Theory*, 2nd ed., Wiley (1990).
+**Status:** verified, Tier 3.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/SymmetricHypergraph/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+A deterministic greedy cover, with no probability. Let `I` be a largest independent set, `α = |I|`, `q = 1 − α/m`.
+1. Averaging over the transitive automorphism group (double counting): for any vertex set `U` some automorphism `g` has `m·|{x ∈ I : g x ∈ U}| ≥ |I|·|U|`, so `g(I)` covers at least an `α/m` fraction of `U`.
+2. Iterating, there are `k` automorphisms whose images of `I` leave at most `m·q^k` vertices uncovered.
+3. For `k = ⌊ln m / (−ln q)⌋ + 1` this is less than `1`, so the images cover everything.
+4. Images of `I` are independent, so colouring each vertex by an index of a covering image gives a proper colouring with `k` colours. The case `α = m` is handled separately.
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
+Main Mathlib lemmas: `MulAction.exists_smul_eq`, `Finset.card_nbij'`, `Finset.sum_comm`, `Finset.sum_lt_sum_of_nonempty`, `Nat.sSup_mem`, `Real.log_mul`, `Real.log_pow`, `Nat.lt_floor_add_one`, `Nat.floor_le`.
 
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +28,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
